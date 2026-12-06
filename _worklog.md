@@ -1,7 +1,9 @@
 ## 2026-12-06
 - Диагностика: сайт на GH Pages без CF на домене → из РФ нужен VPN; CF Worker только под TG API с Amvera.
-- Скорость: hero PNG→JPG (~2.6МБ→0.5МБ), preload, defer TG script, отложенный прогрев слайдов; `elena-photo.jpg`.
-- План Max без Amvera (Worker + GAS + тот же сайт): `max-zero-cost-stack.md`.
+- Скорость: hero PNG→JPG (~2.6МБ→0.5МБ), preload, defer TG script — push `a57ed7b`, Pages live.
+- Max Worker LIVE: https://pp-fairy-max-bot.papa3313.workers.dev + webhook subscribed.
+- Max: токен проверен (`ПП Фея…` / `id645485103174_1_bot`), код Worker в `integrations/max-bot` (`dea2c1d`), `.env` локально. Деплой ждёт wrangler login.
+- План: `max-zero-cost-stack.md`.
 
 ## 2026-07-22
 - Безопасность: убран hardcoded BOT_TOKEN из GAS; WEBHOOK_SECRET + rate limit; CF PROXY_SECRET; чеклист `integrations/SECURITY.md`.

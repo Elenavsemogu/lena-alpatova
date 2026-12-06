@@ -6,3 +6,5 @@ integrations/max-bot/.env
 integrations/max-bot/.wrangler/
 .env
 .env.local
+integrations/max-bot/node_modules/
+integrations/max-bot/package-lock.json

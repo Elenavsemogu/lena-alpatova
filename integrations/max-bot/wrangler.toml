@@ -1,6 +1,7 @@
 name = "pp-fairy-max-bot"
 main = "src/index.js"
 compatibility_date = "2026-07-01"
+account_id = "f48c95b1ce43f15854d7c5435162a0e5"
 workers_dev = true
 
 [vars]
@@ -13,4 +14,4 @@ OPERATOR_SETUP_CODE = "ppfeya-operator-2026"
 
 [[kv_namespaces]]
 binding = "BOT_STATE"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "a087205cb7084c39905f3288ff95024f"
