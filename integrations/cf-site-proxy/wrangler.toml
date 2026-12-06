@@ -1,0 +1,10 @@
+name = "pp-fairy-site"
+main = "src/index.js"
+compatibility_date = "2026-07-01"
+account_id = "f48c95b1ce43f15854d7c5435162a0e5"
+workers_dev = true
+
+[vars]
+ORIGIN = "https://elenavsemogu.github.io"
+ORIGIN_PATH_PREFIX = "/lena-alpatova"
+# Apex custom domain later: set route in CF dashboard after zone is active

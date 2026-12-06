@@ -1,4 +1,5 @@
 ## 2026-12-06
+- Сайт без VPN: CF Pages https://pp-fairy.pages.dev + proxy https://pp-fairy-site.papa3313.workers.dev. Домен — NS вручную (`CLOUDFLARE-DOMAIN.md`).
 - Диагностика: сайт на GH Pages без CF на домене → из РФ нужен VPN; CF Worker только под TG API с Amvera.
 - Скорость: hero PNG→JPG (~2.6МБ→0.5МБ), preload, defer TG script — push `a57ed7b`, Pages live.
 - Max Worker LIVE: https://pp-fairy-max-bot.papa3313.workers.dev + webhook subscribed.
