@@ -1,3 +1,8 @@
+## 2026-12-06
+- Диагностика: сайт на GH Pages без CF на домене → из РФ нужен VPN; CF Worker только под TG API с Amvera.
+- Скорость: hero PNG→JPG (~2.6МБ→0.5МБ), preload, defer TG script, отложенный прогрев слайдов; `elena-photo.jpg`.
+- План Max без Amvera (Worker + GAS + тот же сайт): `max-zero-cost-stack.md`.
+
 ## 2026-07-22
 - Безопасность: убран hardcoded BOT_TOKEN из GAS; WEBHOOK_SECRET + rate limit; CF PROXY_SECRET; чеклист `integrations/SECURITY.md`.
 - Amvera↔Telegram `ConnectTimeout`: CF proxy `restless-morning-ac62.papa3313.workers.dev`, ретраи в `app.py`.

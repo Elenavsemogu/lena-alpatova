@@ -7,10 +7,11 @@
 <meta name="description" content="ПП Фея Елена Алпатова — авторские десерты, несладкая выпечка, торты и блюда из 100% натуральных ингредиентов. Каталог с КБЖУ, умная корзина, доставка по Барнаулу.">
 <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="favicon.png">
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/menu/hero-kish-semga.jpg" fetchpriority="high">
+<script defer src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -797,7 +798,7 @@ nav a:hover::after{width:100%}
   <div class="container">
     <div class="about-grid">
       <div class="about-img">
-        <img src="elena-photo.png" alt="Елена Алпатова — ПП Фея" onerror="this.parentElement.innerHTML='<div style=\'text-align:center;padding:40px;color:var(--text-muted);font-family:Forum,cursive\'>Фото Елены</div>'">
+        <img src="elena-photo.jpg" alt="Елена Алпатова — ПП Фея" width="480" height="600" loading="lazy" decoding="async" onerror="this.parentElement.innerHTML='<div style=\'text-align:center;padding:40px;color:var(--text-muted);font-family:Forum,cursive\'>Фото Елены</div>'">
       </div>
       <div class="about-text">
         <h3>Привет, я Елена!</h3>
@@ -2100,7 +2101,7 @@ function declDays(n) {
 const HERO_SLIDES = [
   {
     title: 'Киш с семгой, брокколи и сыром · на 100 г',
-    image: 'images/menu/hero-kish-semga.png',
+    image: 'images/menu/hero-kish-semga.jpg',
     alt: 'Киш с семгой ПП — ПП Фея',
     imgScale: 1.42,
     imgScaleMobile: 1.32,
@@ -2110,7 +2111,7 @@ const HERO_SLIDES = [
   },
   {
     title: 'Рулет меренговый · на 100 г',
-    image: 'images/menu/hero-rulet-merengoviy.png',
+    image: 'images/menu/hero-rulet-merengoviy.jpg',
     alt: 'Рулет меренговый ПП — ПП Фея',
     pp: { kcal: 113, p: 7, f: 6, c: 5 },
     usual: { kcal: 232, p: 2.71, f: 9.88, c: 35.16 },
@@ -2118,7 +2119,7 @@ const HERO_SLIDES = [
   },
   {
     title: 'Эклеры · на 100 г',
-    image: 'images/menu/hero-eklery.png',
+    image: 'images/menu/hero-eklery.jpg',
     alt: 'Эклеры ПП — ПП Фея',
     pp: { kcal: 116, p: 8, f: 2, c: 9 },
     usual: { kcal: 341, p: 5.3, f: 19.5, c: 36.1 },
@@ -2126,7 +2127,7 @@ const HERO_SLIDES = [
   },
   {
     title: 'Торт медовик ПП · на 100 г',
-    image: 'images/menu/hero-medovik.png',
+    image: 'images/menu/hero-medovik.jpg',
     alt: 'Торт медовик ПП — ПП Фея',
     pp: { kcal: 196, p: 11, f: 5, c: 27 },
     usual: { kcal: 391, p: 5, f: 22, c: 43 },
@@ -2134,7 +2135,7 @@ const HERO_SLIDES = [
   },
   {
     title: 'Фундучный чизкейк · на 100 г',
-    image: 'images/menu/hero-chizkeik-funduk.png',
+    image: 'images/menu/hero-chizkeik-funduk.jpg',
     alt: 'Фундучный чизкейк ПП — ПП Фея',
     pp: { kcal: 199, p: 9, f: 10, c: 19 },
     usual: { kcal: 377, p: 7.44, f: 27.48, c: 27.38 },
@@ -2264,7 +2265,17 @@ function initHeroCarousel() {
     resetHeroAutoplay();
   }, { passive: true });
 
-  HERO_SLIDES.forEach(s => { const i = new Image(); i.src = s.image; });
+  // На мобиле не качаем все hero сразу — только первое, остальные по смене слайда
+  const warmHero = (fromIdx) => {
+    for (let i = 1; i < HERO_SLIDES.length; i++) {
+      const s = HERO_SLIDES[(fromIdx + i) % HERO_SLIDES.length];
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = s.image;
+    }
+  };
+  if ('requestIdleCallback' in window) requestIdleCallback(() => warmHero(0), { timeout: 2500 });
+  else setTimeout(() => warmHero(0), 1800);
   goHeroSlide(0, false);
   scheduleHeroAutoplay(HERO_FIRST_DELAY_MS);
 }
