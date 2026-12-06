@@ -1,0 +1,16 @@
+name = "pp-fairy-max-bot"
+main = "src/index.js"
+compatibility_date = "2026-07-01"
+workers_dev = true
+
+[vars]
+SITE_ORIGINS = "https://xn--e1atau0d.xn--p1ai,https://ппфея.рф,http://localhost:8000"
+MINI_APP_URL = "https://xn--e1atau0d.xn--p1ai/"
+GAS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyOs9GPu_hi6GSFCxlVmezgvrO2B8sM1U3SNQ0oTyRuzcPIgDsVo9ydd3Xh234BEj7ECg/exec"
+OPERATOR_SETUP_CODE = "ppfeya-operator-2026"
+# После первого /operator CODE подставится в KV; можно задать заранее:
+# OPERATOR_USER_ID = ""
+
+[[kv_namespaces]]
+binding = "BOT_STATE"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"

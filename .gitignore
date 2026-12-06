@@ -1,5 +1,8 @@
 .DS_Store
 integrations/amvera-bot/pp-fairy-bot.env
+integrations/amvera-bot/__pycache__/
 integrations/cf-telegram-proxy/node_modules/
+integrations/max-bot/.env
+integrations/max-bot/.wrangler/
 .env
 .env.local

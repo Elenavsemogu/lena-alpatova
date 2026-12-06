@@ -1,0 +1,19 @@
+{
+  "name": "pp-fairy-max-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "cf:login": "npx wrangler login",
+    "cf:kv": "npx wrangler kv namespace create BOT_STATE",
+    "cf:deploy": "npx wrangler deploy",
+    "cf:tail": "npx wrangler tail",
+    "cf:secret:token": "npx wrangler secret put MAX_BOT_TOKEN",
+    "cf:secret:webhook": "npx wrangler secret put MAX_WEBHOOK_SECRET",
+    "subscribe": "node scripts/subscribe-webhook.js",
+    "me": "node scripts/me.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
