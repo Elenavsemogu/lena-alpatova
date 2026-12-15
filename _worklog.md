@@ -1,8 +1,7 @@
 ## 2026-12-15
-- SSL в Max Mini App: apex `ппфея.рф` → `ERR_SSL_VERSION_OR_CIPHER_MISMATCH`. Рабочий URL: `https://www.ппфея.рф/`.
-- CF Pages: apex hostname удалён; остался только `www` (active). На reg.ru сняты A `@` на CF IP.
-- Max bot redeploy: `MINI_APP_URL=https://www.xn--e1atau0d.xn--p1ai/`, operatorConfigured=true.
-- Меню по переписке с Леной: эклеры 75–80 г, торты Красный бархат/Сникерс/Наполеон от 2 кг × 2600, трайфлы 130 г/350 от 4 шт, блины 400 г/800, бенто макси 900 г, рационы 1300/1500/1900. Фото Наполеона. Deploy Pages `45f1a465`.
+- Меню по переписке с Леной: эклеры 75–80 г, торты Красный бархат/Сникерс/Наполеон от 2 кг × 2600, трайфлы 130 г/350 от 4 шт, блины 400 г/800, бенто макси 900 г, рационы 1300/1500/1900. Фото Наполеона.
+- Apex `ппфея.рф`: A `@` → GitHub Pages (185.199.108–111.153), SSL GitHub approved. `www` → CF Pages. Pending CF apex убран.
+- Max bot: `MINI_APP_URL=https://www.xn--e1atau0d.xn--p1ai/`, operatorConfigured=true.
 
 ## 2026-12-06
 - reg.ru (medikisite): DNS ппфея.рф → CF Pages (`www`→pp-fairy.pages.dev, apex A 172.66.*). GH A сняты.

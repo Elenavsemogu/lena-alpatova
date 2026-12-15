@@ -1,31 +1,32 @@
-# ппфея.рф без VPN (Cloudflare Pages)
+# ппфея.рф — домены и SSL
 
 ## Актуально 2026-12-15
 
-Рабочий URL сайта и Mini App: **https://www.ппфея.рф** (punycode `https://www.xn--e1atau0d.xn--p1ai/`).
+| URL | Где | SSL |
+|---|---|---|
+| **https://www.ппфея.рф** | Cloudflare Pages `pp-fairy` | active (Let's Encrypt) |
+| **https://ппфея.рф** (apex) | GitHub Pages | approved (до 2027-01-24) |
+| https://pp-fairy.pages.dev | Cloudflare Pages | ok |
+| https://pp-fairy-site.papa3313.workers.dev | Worker-прокси | ok |
 
-| Type | Name | Content | SSL |
-|---|---|---|---|
-| CNAME | `www` | `pp-fairy.pages.dev` | active (Let's Encrypt) |
-| — | `@` (apex) | нет записи / не в Pages | не используем |
+## DNS (reg.ru, NS `ns1.reg.ru` / `ns2.reg.ru`)
 
-Apex `ппфея.рф` без `www` даёт `ERR_SSL_VERSION_OR_CIPHER_MISMATCH`: reg.ru не даёт CNAME на `@`, а A на CF IP без активного hostname в Pages → битый handshake. Mini App и бот смотрят только на **www**.
+| Type | Name | Content |
+|---|---|---|
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `pp-fairy.pages.dev` |
 
-NS: `ns1.reg.ru` / `ns2.reg.ru`.
+Почему так: reg.ru не даёт нормальный CNAME на `@` (ставит `NOT_DELEGATED`). Apex на A→Cloudflare без активного Pages-hostname ломает SSL. Поэтому apex обслуживает **GitHub Pages** (сертификат уже был), `www` — **Cloudflare Pages**.
 
-## Зеркала
-
-| URL | Что |
-|---|---|
-| https://www.ппфея.рф | основной сайт |
-| https://pp-fairy.pages.dev | Cloudflare Pages |
-| https://pp-fairy-site.papa3313.workers.dev | Worker-прокси |
-| https://pp-fairy-max-bot.papa3313.workers.dev | Max bot |
+Mini App / бот: **https://www.ппфея.рф/**
 
 ## Max Mini App
 
-В кабинете Max Business ссылка мини-приложения должна быть:
+В кабинете Max Business:
 
 `https://www.ппфея.рф/`
 
-не `https://ппфея.рф/` (без www).
+не apex без www (хотя apex тоже должен открываться после пропагации DNS).
