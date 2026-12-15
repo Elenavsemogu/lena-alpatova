@@ -1,42 +1,31 @@
-# ппфея.рф без VPN (Cloudflare)
+# ппфея.рф без VPN (Cloudflare Pages)
 
-Wrangler-токен **не умеет** создавать зоны DNS — домен подключаем руками в кабинете (2 минуты). После этого сайт открывается из РФ без VPN.
+## Актуально 2026-12-15
 
-## Сейчас уже есть зеркала (работают без VPN)
+Рабочий URL сайта и Mini App: **https://www.ппфея.рф** (punycode `https://www.xn--e1atau0d.xn--p1ai/`).
 
-| URL | Что это |
-|---|---|
-| `https://pp-fairy-site.papa3313.workers.dev` | прокси сайта через CF Worker |
-| `https://pp-fairy.pages.dev` | Cloudflare Pages (если задеплоен) |
-
-## Подключить домен ппфея.рф
-
-### 1. Cloudflare → Add a site
-1. Открой [dash.cloudflare.com](https://dash.cloudflare.com) (аккаунт Papa3313 / proton)
-2. **Add a site** → введи `ппфея.рф` или `xn--e1atau0d.xn--p1ai`
-3. План **Free**
-4. Cloudflare покажет **2 nameserver** вида `*.ns.cloudflare.com` — скопируй
-
-### 2. reg.ru → NS
-1. Домен `ппфея.рф` → DNS / делегирование
-2. Вместо NS reg.ru поставь **оба** NS от Cloudflare
-3. Сохрани (пропагация 15 мин – 24 ч, часто быстрее)
-
-### 3. DNS-записи в Cloudflare (Proxy = ON, оранжевое облако)
-
-| Type | Name | Content | Proxy |
+| Type | Name | Content | SSL |
 |---|---|---|---|
-| A | `@` | `185.199.108.153` | ON |
-| A | `@` | `185.199.109.153` | ON |
-| A | `@` | `185.199.110.153` | ON |
-| A | `@` | `185.199.111.153` | ON |
-| CNAME | `www` | `elenavsemogu.github.io` | ON |
+| CNAME | `www` | `pp-fairy.pages.dev` | active (Let's Encrypt) |
+| — | `@` (apex) | нет записи / не в Pages | не используем |
 
-SSL/TLS → **Full** (не Flexible)  
-Always Use HTTPS → ON
+Apex `ппфея.рф` без `www` даёт `ERR_SSL_VERSION_OR_CIPHER_MISMATCH`: reg.ru не даёт CNAME на `@`, а A на CF IP без активного hostname в Pages → битый handshake. Mini App и бот смотрят только на **www**.
 
-### 4. Проверка
-С телефона **без VPN**: `https://ппфея.рф`  
-Должен быть заголовок `cf-ray` (сайт идёт через Cloudflare).
+NS: `ns1.reg.ru` / `ns2.reg.ru`.
 
-Когда зона появится — напиши «зона готова», донастрою DNS/SSL через API, если дашь API-токен с правом Zone.
+## Зеркала
+
+| URL | Что |
+|---|---|
+| https://www.ппфея.рф | основной сайт |
+| https://pp-fairy.pages.dev | Cloudflare Pages |
+| https://pp-fairy-site.papa3313.workers.dev | Worker-прокси |
+| https://pp-fairy-max-bot.papa3313.workers.dev | Max bot |
+
+## Max Mini App
+
+В кабинете Max Business ссылка мини-приложения должна быть:
+
+`https://www.ппфея.рф/`
+
+не `https://ппфея.рф/` (без www).

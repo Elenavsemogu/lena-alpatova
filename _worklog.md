@@ -1,5 +1,12 @@
+## 2026-12-15
+- SSL в Max Mini App: apex `ппфея.рф` → `ERR_SSL_VERSION_OR_CIPHER_MISMATCH`. Рабочий URL: `https://www.ппфея.рф/`.
+- CF Pages: apex hostname удалён; остался только `www` (active). На reg.ru сняты A `@` на CF IP.
+- Max bot redeploy: `MINI_APP_URL=https://www.xn--e1atau0d.xn--p1ai/`, operatorConfigured=true.
+- Меню по переписке с Леной: эклеры 75–80 г, торты Красный бархат/Сникерс/Наполеон от 2 кг × 2600, трайфлы 130 г/350 от 4 шт, блины 400 г/800, бенто макси 900 г, рационы 1300/1500/1900. Фото Наполеона. Deploy Pages `45f1a465`.
+
 ## 2026-12-06
-- Сайт без VPN: CF Pages https://pp-fairy.pages.dev + proxy https://pp-fairy-site.papa3313.workers.dev. Домен — NS вручную (`CLOUDFLARE-DOMAIN.md`).
+- reg.ru (medikisite): DNS ппфея.рф → CF Pages (`www`→pp-fairy.pages.dev, apex A 172.66.*). GH A сняты.
+- Сайт без VPN: https://pp-fairy.pages.dev + https://pp-fairy-site.papa3313.workers.dev
 - Диагностика: сайт на GH Pages без CF на домене → из РФ нужен VPN; CF Worker только под TG API с Amvera.
 - Скорость: hero PNG→JPG (~2.6МБ→0.5МБ), preload, defer TG script — push `a57ed7b`, Pages live.
 - Max Worker LIVE: https://pp-fairy-max-bot.papa3313.workers.dev + webhook subscribed.
