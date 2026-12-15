@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="images/menu/hero-kish-semga.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="images/menu/hero-kish-semga.webp" fetchpriority="high">
 <script defer src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -393,7 +393,7 @@ nav a:hover::after{width:100%}
 .hero-stage-side.right{align-items:flex-end}
 .hero-photo-wrap{display:flex;align-items:center;justify-content:center;position:relative;padding:10px 0;overflow:visible}
 .hero-photo-wrap::before{content:"";position:absolute;width:82%;height:82%;left:50%;top:54%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(201,173,110,.30) 0%,rgba(201,173,110,.12) 40%,transparent 72%);filter:blur(10px);z-index:0}
-.hero-photo-wrap img{position:relative;z-index:1;width:100%;max-width:480px;height:auto;object-fit:contain;filter:drop-shadow(0 20px 30px rgba(45,59,46,.22)) drop-shadow(0 6px 12px rgba(45,59,46,.12));transition:opacity .4s ease,transform .4s ease;transform-origin:center center}
+.hero-photo-wrap img{position:relative;z-index:1;width:100%;max-width:480px;height:auto;object-fit:contain;background:transparent;filter:drop-shadow(0 18px 28px rgba(45,59,46,.20)) drop-shadow(0 4px 10px rgba(45,59,46,.10));transition:opacity .4s ease,transform .4s ease;transform-origin:center center}
 .hero-stage[data-fading] .hero-photo-wrap img,.hero-stage[data-fading] .hero-info-card{opacity:0}
 .hero-info-card{transition:opacity .4s ease}
 .hero-slides-nav{display:flex;justify-content:center;align-items:center;gap:8px;margin:4px 0 0;flex-wrap:wrap}
@@ -2115,17 +2115,17 @@ function declDays(n) {
 const HERO_SLIDES = [
   {
     title: 'Киш с семгой, брокколи и сыром · на 100 г',
-    image: 'images/menu/hero-kish-semga.jpg',
+    image: 'images/menu/hero-kish-semga.webp',
     alt: 'Киш с семгой ПП — ПП Фея',
-    imgScale: 1.42,
-    imgScaleMobile: 1.32,
+    imgScale: 1.28,
+    imgScaleMobile: 1.18,
     pp: { kcal: 134, p: 7, f: 5, c: 15 },
     usual: { kcal: 299.3, p: 11, f: 19.3, c: 20.4 },
     sostav: 'Творог, рисовая и пшеничная мука, масло гхи, зелень, сёмга, брокколи, брюссельская капуста, стручковая фасоль, яйца, йогурт, моцарелла, лёгкий сыр'
   },
   {
     title: 'Рулет меренговый · на 100 г',
-    image: 'images/menu/hero-rulet-merengoviy.jpg',
+    image: 'images/menu/hero-rulet-merengoviy.webp',
     alt: 'Рулет меренговый ПП — ПП Фея',
     pp: { kcal: 113, p: 7, f: 6, c: 5 },
     usual: { kcal: 232, p: 2.71, f: 9.88, c: 35.16 },
@@ -2133,7 +2133,7 @@ const HERO_SLIDES = [
   },
   {
     title: 'Эклеры · на 100 г',
-    image: 'images/menu/hero-eklery.jpg',
+    image: 'images/menu/hero-eklery.webp',
     alt: 'Эклеры ПП — ПП Фея',
     pp: { kcal: 116, p: 8, f: 2, c: 9 },
     usual: { kcal: 341, p: 5.3, f: 19.5, c: 36.1 },
@@ -2141,7 +2141,7 @@ const HERO_SLIDES = [
   },
   {
     title: 'Торт медовик ПП · на 100 г',
-    image: 'images/menu/hero-medovik.jpg',
+    image: 'images/menu/hero-medovik.webp',
     alt: 'Торт медовик ПП — ПП Фея',
     pp: { kcal: 196, p: 11, f: 5, c: 27 },
     usual: { kcal: 391, p: 5, f: 22, c: 43 },
@@ -2149,7 +2149,7 @@ const HERO_SLIDES = [
   },
   {
     title: 'Фундучный чизкейк · на 100 г',
-    image: 'images/menu/hero-chizkeik-funduk.jpg',
+    image: 'images/menu/hero-chizkeik-funduk.webp',
     alt: 'Фундучный чизкейк ПП — ПП Фея',
     pp: { kcal: 199, p: 9, f: 10, c: 19 },
     usual: { kcal: 377, p: 7.44, f: 27.48, c: 27.38 },
